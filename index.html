@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eGFR Calculator - NephroCalc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <span class="logo-text">SunnyFlabs</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-link active">eGFR Calculator</a>
+        <a href="#" class="nav-link">CKD Staging</a>
+        <a href="#" class="nav-link">Resources</a>
+        <a href="#" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline">History</button>
+        <button class="btn btn-primary">Save Result</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="page-header">
+      <h1 class="page-title">eGFR Calculator</h1>
+      <p class="page-subtitle">Calculate estimated glomerular filtration rate using the CKD-EPI 2021 equation.</p>
+    </div>
+
+    <div class="content-grid">
+      <!-- Calculator Card -->
+      <div class="card calculator-card">
+        <h2 class="section-title">Patient Information</h2>
+        
+        <div class="form-group">
+          <label class="label">Serum Creatinine</label>
+          <div class="input-with-unit">
+            <input type="number" class="input" value="1.2" step="0.1" id="creatinine">
+            <span class="input-unit">mg/dL</span>
+          </div>
+          <span class="helper-text">Normal range: 0.7–1.3 mg/dL</span>
+        </div>
+
+        <div class="form-group">
+          <label class="label">Age</label>
+          <div class="input-with-unit">
+            <input type="number" class="input" value="45" id="age">
+            <span class="input-unit">years</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="label">Sex assigned at birth</label>
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-value="male">Male</button>
+            <button class="toggle-btn" data-value="female">Female</button>
+          </div>
+        </div>
+
+        <button class="btn btn-calculate" id="calculateBtn">Calculate eGFR</button>
+
+        <div class="formula-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="8"/>
+          </svg>
+          <span>Using CKD-EPI 2021 race-free equation</span>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div class="results-section">
+        <!-- Result Card -->
+        <div class="card result-card">
+          <div class="result-header">
+            <h2 class="section-title">Your Result</h2>
+            <span class="status-badge status-normal">
+              <span class="status-dot"></span>
+              Normal
+            </span>
+          </div>
+          <div class="result-value-row">
+            <span class="result-value" id="egfrValue">87</span>
+            <div class="result-meta">
+              <span class="result-unit">mL/min/1.73m²</span>
+              <span class="result-time">Calculated just now</span>
+            </div>
+          </div>
+          <div class="result-divider"></div>
+          <div class="interpretation">
+            <div class="interpretation-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div class="interpretation-text">
+              <strong id="stageText">Stage G2 - Mildly decreased</strong>
+              <p id="stageDesc">Kidney function is mildly reduced. Monitor regularly and manage risk factors.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stages Reference Card -->
+        <div class="card stages-card">
+          <h2 class="section-title">CKD Stages Reference</h2>
+          
+          <div class="stage-bar">
+            <div class="stage-segment stage-g1">G1</div>
+            <div class="stage-segment stage-g2">G2</div>
+            <div class="stage-segment stage-g3a">G3a</div>
+            <div class="stage-segment stage-g3b">G3b</div>
+            <div class="stage-segment stage-g4">G4</div>
+            <div class="stage-segment stage-g5">G5</div>
+          </div>
+
+          <div class="stages-list">
+            <div class="stage-row">
+              <span class="stage-dot" style="background: #22c55e;"></span>
+              <div class="stage-info">
+                <strong>G1 - Normal or High</strong>
+                <span>eGFR ≥ 90 mL/min/1.73m²</span>
+              </div>
+            </div>
+            <div class="stage-row current">
+              <span class="stage-dot" style="background: #84cc16;"></span>
+              <div class="stage-info">
+                <strong>G2 - Mildly Decreased</strong>
+                <span>eGFR 60–89 mL/min/1.73m²</span>
+              </div>
+              <span class="current-badge">CURRENT</span>
+            </div>
+            <div class="stage-row">
+              <span class="stage-dot" style="background: #facc15;"></span>
+              <div class="stage-info">
+                <strong>G3a - Mild to Moderate</strong>
+                <span>eGFR 45–59 mL/min/1.73m²</span>
+              </div>
+            </div>
+            <div class="stage-row">
+              <span class="stage-dot" style="background: #f97316;"></span>
+              <div class="stage-info">
+                <strong>G3b - Moderate to Severe</strong>
+                <span>eGFR 30–44 mL/min/1.73m²</span>
+              </div>
+            </div>
+            <div class="stage-row">
+              <span class="stage-dot" style="background: #ef4444;"></span>
+              <div class="stage-info">
+                <strong>G4 - Severely Decreased</strong>
+                <span>eGFR 15–29 mL/min/1.73m²</span>
+              </div>
+            </div>
+            <div class="stage-row">
+              <span class="stage-dot" style="background: #991b1b;"></span>
+              <div class="stage-info">
+                <strong>G5 - Kidney Failure</strong>
+                <span>eGFR < 15 mL/min/1.73m²</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
